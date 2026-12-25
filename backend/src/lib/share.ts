@@ -36,8 +36,9 @@ export function missionIdFromToken(token: string): string | null {
   }
   if (!id) return null;
 
-  const expected = sign(id);
-  if (signature.length !== expected.length) return null;
-  if (!timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return null;
+  const expected = Buffer.from(sign(id), 'utf8');
+  const received = Buffer.from(signature, 'utf8');
+  if (received.length !== expected.length) return null;
+  if (!timingSafeEqual(received, expected)) return null;
   return id;
 }
